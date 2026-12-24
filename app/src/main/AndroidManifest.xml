@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Overlay sticker di atas aplikasi lain (izin khusus, diberikan
+         pengguna lewat halaman pengaturan Android). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Deteksi suara streamer. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Foreground service agar overlay + mikrofon tetap berjalan saat
+         pengguna berpindah ke TikTok. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Notifikasi foreground service (Android 13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Camera Expression Detection (opsional, hanya bila pengguna
+         mengaktifkannya; pemrosesan lokal, tidak menyimpan frame). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Privasi Full Tracking 2.0: dependensi MediaPipe/CameraX
+         menarik izin jaringan/telemetri & boot yang tidak dipakai
+         Voxora. Frame wajah/suara diproses lokal; izin ini dibuang
+         agar aplikasi secara teknis tidak bisa mengakses internet. -->
+    <uses-permission android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.WAKE_LOCK"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".CameraDiagnosticActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SoundLockActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FaceScanActivity"
+            android:exported="false" />
+        <service
+            android:name=".OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|camera|dataSync" />
+    </application>
+
+</manifest>
